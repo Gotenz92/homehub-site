@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HomeHub · Email confirmed</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #F8F4EE; color: #2B2B2B; font: 17px/1.5 -apple-system, "Nunito", system-ui, sans-serif; }
+  .card { max-width: 360px; margin: 24px; padding: 32px 28px; background: #FFFDF9; border-radius: 24px;
+          box-shadow: 0 6px 24px rgba(46, 94, 78, .10); text-align: center; }
+  .icon { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px; display: flex;
+          align-items: center; justify-content: center; font-size: 32px; background: #E3EEE8; color: #2E5E4E; }
+  .bad .icon { background: #F8E3DC; color: #B5533C; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; color: #5A5A5A; }
+  .small { font-size: 14px; color: #8A8A8A; }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="icon" id="icon">✓</div>
+  <h1 id="title">Your email is confirmed</h1>
+  <p id="body">You're all set. Go back to the HomeHub app and sign in with your email and password.</p>
+  <p class="small">You can close this page.</p>
+</main>
+<script>
+  // Supabase adds the result to the address. We never keep or show the
+  // sign-in tokens: read only the error fields, then wipe the address.
+  (function () {
+    var raw = (location.hash || '').replace(/^#/, '') + '&' + (location.search || '').replace(/^\?/, '');
+    var params = new URLSearchParams(raw);
+    var code = params.get('error_code') || params.get('error');
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+    if (!code) return;
+    document.getElementById('card').className = 'card bad';
+    document.getElementById('icon').textContent = '!';
+    document.getElementById('title').textContent = 'That link didn\u2019t work';
+    document.getElementById('body').textContent = /expired/i.test(code + (params.get('error_description') || ''))
+      ? 'This confirmation link has expired or was already used. Open HomeHub, try signing in, and tap \u201cSend the confirmation email again\u201d.'
+      : 'Open HomeHub, try signing in, and tap \u201cSend the confirmation email again\u201d.';
+  })();
+</script>
+</body>
+</html>
